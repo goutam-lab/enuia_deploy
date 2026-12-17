@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 218 38% 5%;
+    --foreground: 210 25% 96%;
+    --primary: 158 64% 52%;
+    --primary-foreground: 218 40% 6%;
+    --card: 218 34% 8%;
+    --card-foreground: 210 25% 96%;
+    --popover: 218 34% 8%;
+    --popover-foreground: 210 25% 96%;
+    --secondary: 217 24% 14%;
+    --secondary-foreground: 210 25% 92%;
+    --muted: 217 22% 14%;
+    --muted-foreground: 215 16% 64%;
+    --accent: 168 55% 42%;
+    --accent-foreground: 210 25% 98%;
+    --destructive: 0 74% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 158 64% 52%;
+    --success-foreground: 218 40% 6%;
+    --border: 214 26% 18%;
+    --input: 214 26% 18%;
+    --ring: 158 64% 52%;
+    --chart-1: 158 64% 52%;
+    --chart-2: 184 72% 48%;
+    --chart-3: 38 92% 58%;
+    --chart-4: 262 70% 64%;
+    --chart-5: 342 75% 60%;
+    --radius: 0.75rem;
+
+    --inset: min(2vw, 1.5rem);
+    --sides: 1rem;
+    --footer-safe-area: calc(var(--inset) * 2 + 1.5rem + theme('spacing.9'));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-emerald-400/30 selection:text-emerald-100;
+  }
+}
+
+@keyframes aurora-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+@keyframes breathe-orb {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+.animate-aurora {
+  animation: aurora-float 18s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe-orb 8s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.4);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+}
+
+@layer components {
+  .sanctuary-card {
+    @apply bg-[#0b111a]/75 backdrop-blur-2xl border border-white/[0.09] shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] rounded-3xl;
+  }
+  .sanctuary-pill {
+    @apply bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] backdrop-blur-xl rounded-full transition-all duration-300;
+  }
+  .sanctuary-input {
+    @apply w-full bg-white/[0.04] border border-white/[0.12] rounded-2xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-400/70 focus:outline-none focus:border-emerald-400/60 focus:ring-2 focus:ring-emerald-400/20 transition-all;
+  }
+}

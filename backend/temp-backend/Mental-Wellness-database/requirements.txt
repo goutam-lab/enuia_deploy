@@ -1,0 +1,13 @@
+flask
+flask-cors
+flask-socketio
+supabase
+python-dotenv
+pydantic[email]
+langchain
+langchain-openai
+langchain-community
+pinecone
+httpx
+certifi
+werkzeug

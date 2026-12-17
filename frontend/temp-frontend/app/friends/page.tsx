@@ -9,7 +9,7 @@ import UserProfile from "@/components/UserProfile";
 import ProfileTaskPanel from "@/components/ProfileTaskPanel";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
 import { useAuth } from "@/hooks/use-auth";
-import { apiUrl } from "@/lib/config";
+import { apiUrl, avatarUrl } from "@/lib/config";
 
 interface User {
   _id: string;
@@ -140,9 +140,7 @@ const FriendsPageComponent = () => {
                   >
                     <div className="flex items-center gap-3.5">
                       <Avatar className="border border-emerald-400/30">
-                        <AvatarImage
-                          src={user.avatar || "/placeholder-user.jpg"}
-                        />
+                        <AvatarImage src={avatarUrl(user.avatar)} />
                         <AvatarFallback>
                           {user.username.substring(0, 2).toUpperCase()}
                         </AvatarFallback>

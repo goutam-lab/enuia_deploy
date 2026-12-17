@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { assetUrl } from "@/lib/config";
 
 interface AmbientCanvasProps {
   videoSrc?: string;
@@ -13,6 +14,8 @@ export function AmbientCanvas({
 }: AmbientCanvasProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const resolvedVideoSrc = videoSrc ? assetUrl(videoSrc) : "";
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -20,13 +23,13 @@ export function AmbientCanvas({
     video.loop = true;
     video.playsInline = true;
     video.play().catch(() => {});
-  }, [videoSrc]);
+  }, [resolvedVideoSrc]);
 
   const videoOpacity = intensity === "vivid" ? "opacity-35" : "opacity-20";
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-[#070b11]">
-      {videoSrc && (
+      {resolvedVideoSrc && (
         <video
           ref={videoRef}
           className={`absolute min-w-full min-h-full w-auto h-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 object-cover saturate-75 contrast-110 ${videoOpacity}`}
@@ -35,7 +38,7 @@ export function AmbientCanvas({
           playsInline
           autoPlay
         >
-          <source src={videoSrc} type="video/mp4" />
+          <source src={resolvedVideoSrc} type="video/mp4" />
         </video>
       )}
 

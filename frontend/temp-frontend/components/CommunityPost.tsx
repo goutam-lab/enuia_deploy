@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Heart, MessageCircle, Share2, Send, Trash2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { API_BASE_URL, apiUrl } from "@/lib/config";
+import { API_BASE_URL, apiUrl, avatarUrl } from "@/lib/config";
 
 interface User {
   _id: string;
@@ -121,7 +121,7 @@ export default function CommunityPost({
             className="w-11 h-11 cursor-pointer border border-emerald-400/30"
             onClick={() => onProfileClick(user)}
           >
-            <AvatarImage src={user.avatar || "/placeholder-user.jpg"} alt={user.username} />
+            <AvatarImage src={avatarUrl(user.avatar)} alt={user.username} />
             <AvatarFallback className="bg-emerald-500/20 text-emerald-200">
               {user.username?.substring(0, 2).toUpperCase()}
             </AvatarFallback>
@@ -233,9 +233,7 @@ export default function CommunityPost({
                   className="flex items-start gap-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] p-3"
                 >
                   <Avatar className="w-7 h-7">
-                    <AvatarImage
-                      src={comment.user?.avatar || "/placeholder-user.jpg"}
-                    />
+                    <AvatarImage src={avatarUrl(comment.user?.avatar)} />
                     <AvatarFallback className="text-[10px]">
                       {comment.user?.username?.substring(0, 2).toUpperCase()}
                     </AvatarFallback>

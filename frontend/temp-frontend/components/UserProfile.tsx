@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { X, UserPlus, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "./ui/avatar";
-import { apiUrl } from "@/lib/config";
+import { apiUrl, avatarUrl } from "@/lib/config";
 
 interface UserProfileProps {
   user: {
@@ -76,10 +76,7 @@ export default function UserProfile({
 
         <div className="flex flex-col items-center text-center">
           <Avatar className="w-24 h-24 mb-4 border-2 border-emerald-400/50">
-            <AvatarImage
-              src={user.avatar || "/placeholder-user.jpg"}
-              alt={user.username}
-            />
+            <AvatarImage src={avatarUrl(user.avatar)} alt={user.username} />
             <AvatarFallback className="text-2xl bg-emerald-500/20 text-emerald-200">
               {user.username?.substring(0, 2).toUpperCase()}
             </AvatarFallback>

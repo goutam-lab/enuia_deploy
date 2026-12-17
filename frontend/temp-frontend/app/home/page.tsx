@@ -22,7 +22,7 @@ import {
 import ProfileTaskPanel from "@/components/ProfileTaskPanel";
 import { useAuth } from "@/hooks/use-auth";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
-import { apiUrl } from "@/lib/config";
+import { apiUrl, avatarUrl } from "@/lib/config";
 
 interface User {
   _id: string;
@@ -166,7 +166,7 @@ function HomePageContent() {
         >
           <div className="flex items-center gap-4">
             <Avatar className="h-16 w-16 border-2 border-emerald-400/40">
-              <AvatarImage src={user.avatar || "/placeholder-user.jpg"} />
+              <AvatarImage src={avatarUrl(user.avatar)} />
               <AvatarFallback className="bg-emerald-500/20 text-emerald-200 text-lg">
                 {user.username.substring(0, 2).toUpperCase()}
               </AvatarFallback>

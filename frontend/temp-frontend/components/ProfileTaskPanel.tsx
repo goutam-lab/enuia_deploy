@@ -17,7 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
-import { apiUrl } from "@/lib/config";
+import { apiUrl, avatarUrl } from "@/lib/config";
 
 interface ProfileTaskPanelProps {
   isOpen: boolean;
@@ -225,9 +225,7 @@ export default function ProfileTaskPanel({
                   {user && (
                     <div className="flex flex-col items-center text-center">
                       <Avatar className="h-20 w-20 border-2 border-emerald-400/50 mb-3">
-                        <AvatarImage
-                          src={user.avatar || "/placeholder-user.jpg"}
-                        />
+                        <AvatarImage src={avatarUrl(user.avatar)} />
                         <AvatarFallback className="bg-emerald-500/20 text-emerald-200 text-xl">
                           {user.username.substring(0, 2).toUpperCase()}
                         </AvatarFallback>
